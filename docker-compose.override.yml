@@ -1,0 +1,25 @@
+services:
+    web:
+        volumes:
+            # Mounts a folder from the host machine directly into a station's media directory
+            # Replace /path/on/host/computer with the real path to your music library
+            # Replace ghost_light with the station's short name (find this under
+            # Administration > Stations > (your station) > the "Station Short Name" field)
+            - '/media/mycloud/Music:/var/azuracast/stations/ghost_light/media/:ro'
+            - './metadata/ghost_light/.covers:/var/azuracast/stations/ghost_light/media/.covers'
+            # The mounts below target specific folders that include symlinks,
+            # which AzuraCast's scanner cannot handle. There, we've made a copy of the files
+            # that doesn't include a symlink.
+            - '/media/mycloud/AzuraCastSingles/Regina Spektor/Small Bill$:/var/azuracast/stations/ghost_light/media/Regina Spektor/Small Bill$:ro'
+            - '/media/mycloud/AzuraCastSingles/Regina Spektor/Older and Taller:/var/azuracast/stations/ghost_light/media/Regina Spektor/Older and Taller:ro'
+            - '/media/mycloud/AzuraCastSingles/Regina Spektor/Black and White:/var/azuracast/stations/ghost_light/media/Regina Spektor/Black and White:ro'
+            - '/media/mycloud/AzuraCastSingles/Regina Spektor/Bleeding Heart:/var/azuracast/stations/ghost_light/media/Regina Spektor/Bleeding Heart:ro'
+            - '/media/mycloud/AzuraCastSingles/Chappell Roan/HOT TO GO!:/var/azuracast/stations/ghost_light/media/Chappell Roan/HOT TO GO!:ro'
+            - '/media/mycloud/AzuraCastSingles/Chappell Roan/Femininomenon:/var/azuracast/stations/ghost_light/media/Chappell Roan/Femininomenon:ro'
+            - '/media/mycloud/AzuraCastSingles/Chappell Roan/Red Wine Supernova:/var/azuracast/stations/ghost_light/media/Chappell Roan/Red Wine Supernova:ro'
+            - '/media/mycloud/AzuraCastSingles/Chappell Roan/Casual:/var/azuracast/stations/ghost_light/media/Chappell Roan/Casual:ro'
+            - '/media/mycloud/AzuraCastSingles/Chappell Roan/Naked in Manhattan:/var/azuracast/stations/ghost_light/media/Chappell Roan/Naked in Manhattan:ro'
+            - '/media/mycloud/AzuraCastSingles/Chappell Roan/Pink Pony Club:/var/azuracast/stations/ghost_light/media/Chappell Roan/Pink Pony Club:ro'
+            - '/media/mycloud/AzuraCastSingles/Chappell Roan/My Kink Is Karma:/var/azuracast/stations/ghost_light/media/Chappell Roan/My Kink Is Karma:ro'
+            - '/media/mycloud/AzuraCastSingles/Chappell Roan/Kaleidoscope:/var/azuracast/stations/ghost_light/media/Chappell Roan/Kaleidoscope:ro'
+            - '/media/mycloud/AzuraCastSingles/Chappell Roan/California:/var/azuracast/stations/ghost_light/media/Chappell Roan/California:ro'
